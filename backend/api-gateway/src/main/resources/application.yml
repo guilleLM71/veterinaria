@@ -1,0 +1,55 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: api-gateway
+  cloud:
+    gateway:
+      routes:
+        - id: auth-service
+          uri: lb://auth-service
+          predicates:
+            - Path=/api/v1/auth/**
+        - id: user-service
+          uri: lb://user-service
+          predicates:
+            - Path=/api/v1/users/**, /api/v1/catalogs/**, /api/v1/roles/**
+          filters:
+            - JwtAuthFilter
+        - id: pet-service
+          uri: lb://pet-service
+          predicates:
+            - Path=/api/v1/pets/**, /api/v1/appointments/**, /api/v1/medical-records/**, /api/v1/vaccines/**, /api/v1/dashboard/**, /api/v1/species/**, /api/v1/breeds/**
+          filters:
+            - JwtAuthFilter
+        - id: inventory-service
+          uri: lb://inventory-service
+          predicates:
+            - Path=/api/v1/products/**, /api/v1/categories/**, /api/v1/suppliers/**, /api/v1/inventory/**, /api/v1/purchases/**
+          filters:
+            - JwtAuthFilter
+        - id: billing-service
+          uri: lb://billing-service
+          predicates:
+            - Path=/api/v1/invoices/**, /api/v1/payments/**, /api/v1/cash-register/**
+          filters:
+            - JwtAuthFilter
+        - id: reporting-service
+          uri: lb://reporting-service
+          predicates:
+            - Path=/api/v1/reports/**
+          filters:
+            - JwtAuthFilter
+
+eureka:
+  client:
+    service-url:
+      defaultZone: ${EUREKA_CLIENT_SERVICEURL_DEFAULTZONE:http://eureka-server:8761/eureka/}
+
+jwt:
+  secret: 58656c6c614d6172696147656e657269634a77745365637265744b6579466f72417574684578616d706c65
+
+logging:
+  level:
+    org.springframework.cloud.gateway: INFO

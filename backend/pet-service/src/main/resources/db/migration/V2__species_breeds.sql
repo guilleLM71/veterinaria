@@ -1,0 +1,12 @@
+CREATE TABLE IF NOT EXISTS species (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    description VARCHAR(255)
+);
+
+CREATE TABLE IF NOT EXISTS breeds (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    species_id BIGINT,
+    FOREIGN KEY (species_id) REFERENCES species(id)
+);

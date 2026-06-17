@@ -1,0 +1,7 @@
+services:
+  billing-service:
+    volumes:
+      - ./backend/billing-service/target/billing-service-1.0.0.jar:/app/app.jar
+  inventory-service:
+    volumes:
+      - ./backend/inventory-service/target/inventory-service-1.0.0.jar:/app/app.jar
